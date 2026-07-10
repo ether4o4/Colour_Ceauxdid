@@ -1,7 +1,8 @@
 import 'react-native-gesture-handler';
 import React from 'react';
-import { Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import Navigation from './src/navigation';
+import SplashOverlay from './src/components/SplashOverlay';
 
 // Top-level error screen: if anything throws during render, show it on screen
 // instead of letting the app silently close. Uses only core RN primitives so
@@ -37,12 +38,16 @@ class ErrorBoundary extends React.Component<
 export default function App() {
   return (
     <ErrorBoundary>
-      <Navigation />
+      <View style={styles.root}>
+        <Navigation />
+        <SplashOverlay />
+      </View>
     </ErrorBoundary>
   );
 }
 
 const styles = StyleSheet.create({
+  root: { flex: 1 },
   wrap: { flex: 1, backgroundColor: '#0a0a0f' },
   content: { padding: 20, paddingTop: 70 },
   title: { color: '#ff5555', fontSize: 16, fontWeight: '700', marginBottom: 6 },
